@@ -1,0 +1,11 @@
+{
+	"folders": [
+		{
+			"name": "my portfolio",
+			"path": ".."
+		}
+	],
+	"settings": {
+		"liveServer.settings.multiRootWorkspaceName": "arun-portfolio-main"
+	}
+}
