@@ -1,223 +1,430 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Arun | Portfolio</title>
-    <link rel="stylesheet" href="style.css" />
+    <meta name="description" content="Arun Kumar — Python Full Stack Developer building responsive, modern web experiences." />
+    <title>Arun Kumar — Portfolio</title>
+
+    <!-- Modern fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
+
+    <!-- Tailwind CSS (Play CDN) - utility classes available alongside custom design system -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- AOS (Animate On Scroll) -->
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
+
+    <!-- Project styles -->
+    <link rel="stylesheet" href="style.css" />
 </head>
 
 <body>
+    <!-- Scroll progress bar -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- Animated background orbs -->
+    <div class="bg-orbs" aria-hidden="true">
+        <span class="orb orb-1"></span>
+        <span class="orb orb-2"></span>
+        <span class="orb orb-3"></span>
+    </div>
+
     <!-- Navbar -->
-    <nav class="navbar">
-        <div class="logo">ARUNKUMAR</div>
+    <nav class="navbar" id="navbar">
+        <a href="#home" class="logo">
+            <span class="logo-mark">A</span>
+            <span class="logo-text">Arunkumar</span>
+        </a>
+
         <input type="checkbox" id="menu-toggle" hidden>
-        <label for="menu-toggle" class="menu-icon"><i class="fas fa-bars"></i></label>
+        <label for="menu-toggle" class="menu-icon" aria-label="Toggle menu">
+            <span></span><span></span><span></span>
+        </label>
+
         <ul class="nav-links">
-            <li><a href="#">Home</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#skills">Skills</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#contact">Contact</a></li>
+            <li><a href="#home" class="nav-link">Home</a></li>
+            <li><a href="#about" class="nav-link">About</a></li>
+            <li><a href="#skills" class="nav-link">Skills</a></li>
+            <li><a href="#projects" class="nav-link">Projects</a></li>
+            <li><a href="#contact" class="nav-link">Contact</a></li>
+            <li>
+                <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme">
+                    <i class="fa-solid fa-sun icon-sun"></i>
+                    <i class="fa-solid fa-moon icon-moon"></i>
+                </button>
+            </li>
         </ul>
     </nav>
 
-    <!-- Hero Section -->
-    <div id="particles-js">
-        <section class="hero">
-            <div class="hero-left">
-                <p class="tagline">I DESIGN & BUILD WEBSITES</p>
-                <h1>Hi, I am <span>Arun kumar</span> <br>I build responsive & modern websites.</h1>
-                <div class="buttons">
-                    <a href="#" class="btn primary">Hire me</a>
-                    <a href="./Arunkumar resume.pdf" class="btn outline" download>Download CV</a>
+    <!-- Hero -->
+    <section id="home" class="hero">
+        <div class="hero-grid">
+            <div class="hero-left" data-aos="fade-right" data-aos-duration="900">
+                <span class="status-pill">
+                    <span class="status-dot"></span>
+                    Available for hire
+                </span>
+                <h1 class="hero-title">
+                    Hi, I'm <span class="gradient-text">Arun Kumar</span>
+                </h1>
+                <h2 class="hero-role">
+                    I'm a <span id="roleRotator" class="role-rotator">Python Full Stack Developer</span>
+                </h2>
+                <p class="hero-tagline">
+                    I design and build responsive, modern web experiences — from elegant front-ends to scalable back-end systems. Let's build something that feels great to use.
+                </p>
+                <div class="hero-cta">
+                    <a href="#contact" class="btn btn-primary">
+                        <span>Hire me</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                    <a href="./Arunkumar resume.pdf" class="btn btn-ghost" download>
+                        <i class="fa-solid fa-download"></i>
+                        <span>Download CV</span>
+                    </a>
+                </div>
+
+                <div class="hero-socials">
+                    <a href="https://github.com/Arunkrish07" aria-label="GitHub" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i></a>
+                    <a href="https://www.linkedin.com/in/arunkrishk" aria-label="LinkedIn" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="https://www.instagram.com/__aruney__" aria-label="Instagram" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="mailto:krisharun6789@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
                 </div>
             </div>
-            <div class="hero-right">
-                <div class="bg-skew"></div>
-                <img src="./arun photo.jpg" alt="Arun" />
+
+            <div class="hero-right" data-aos="fade-left" data-aos-duration="900" data-aos-delay="150">
+                <div class="hero-photo-wrap">
+                    <div class="photo-glow"></div>
+                    <div class="photo-ring"></div>
+                    <img src="./arun photo.jpg" alt="Arun Kumar" class="hero-photo" />
+                </div>
             </div>
-        </section>
+        </div>
+
+        <a href="#about" class="scroll-cue" aria-label="Scroll down">
+            <span></span>
+        </a>
+    </section>
+
+    <!-- Tech marquee -->
+    <div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+            <span>Python</span><span>•</span>
+            <span>Django</span><span>•</span>
+            <span>JavaScript</span><span>•</span>
+            <span>React</span><span>•</span>
+            <span>HTML</span><span>•</span>
+            <span>CSS</span><span>•</span>
+            <span>MySQL</span><span>•</span>
+            <span>Bootstrap</span><span>•</span>
+            <span>Figma</span><span>•</span>
+            <span>VS Code</span><span>•</span>
+            <!-- duplicate for seamless loop -->
+            <span>Python</span><span>•</span>
+            <span>Django</span><span>•</span>
+            <span>JavaScript</span><span>•</span>
+            <span>React</span><span>•</span>
+            <span>HTML</span><span>•</span>
+            <span>CSS</span><span>•</span>
+            <span>MySQL</span><span>•</span>
+            <span>Bootstrap</span><span>•</span>
+            <span>Figma</span><span>•</span>
+            <span>VS Code</span><span>•</span>
+        </div>
     </div>
 
-
-    <!-- About Section -->
-    <section id="about" class="about-section">
+    <!-- About -->
+    <section id="about" class="about">
         <div class="container">
+            <div class="section-head" data-aos="fade-up">
+                <span class="kicker">MY INTRODUCTION</span>
+                <h2 class="section-title">About <span class="gradient-text">Me</span></h2>
+            </div>
+
             <div class="about-grid">
-                <div class="about-img">
-                    <img src="./ChatGPT Image Aug 3, 2025, 08_46_57 PM.png" alt="Profile Picture">
+                <div class="about-photo" data-aos="zoom-in" data-aos-duration="900">
+                    <div class="about-photo-glow"></div>
+                    <img src="./ChatGPT Image Aug 3, 2025, 08_46_57 PM.png" alt="Portrait of Arun" />
                 </div>
-                <div class="about-content">
-                    <h5 class="section-subtitle">MY INTRODUCTION</h5>
-                    <h2>About Me</h2>
-                    <p>
-                        I'm Arunkumar, a passionate and results-driven Python Full Stack Developer with a deep love for building scalable, user-focused web applications. With expertise across the entire development stack, I bring ideas to life—from designing intuitive front-end interfaces to architecting efficient back-end systems.
+
+                <div class="about-text" data-aos="fade-left" data-aos-duration="900">
+                    <p class="about-lead">
+                        I'm <strong>Arunkumar</strong>, a passionate and results-driven Python Full Stack Developer building scalable, user-focused web applications. From intuitive front-end interfaces to efficient back-end systems, I bring ideas to life.
                     </p>
+                    <p class="about-quote">"Experience is the name everyone gives to their mistakes."</p>
 
-                    <p><em>“Experience is the name everyone gives to their mistakes.”</em></p>
-
+                    <div class="about-stats">
+                        <div class="stat">
+                            <div class="stat-num" data-count="1">1+</div>
+                            <div class="stat-label">Year of focused practice</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-num" data-count="10">10+</div>
+                            <div class="stat-label">Projects built</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-num" data-count="8">8+</div>
+                            <div class="stat-label">Tech in toolbox</div>
+                        </div>
+                    </div>
 
                     <div class="about-details">
-                        <p><strong>Name:</strong> Arun Kumar</p>
-                        <p><strong>Date of birth:</strong> March 02, 2002</p>
-                        <p><strong>Address:</strong> Chennai, Tamil Nadu, India</p>
-                        <p><strong>Zip code:</strong> 600093</p>
-                        <p><strong>Email:</strong> krisharun6789@gmail.com</p>
-                        <p><strong>Phone:</strong> +91-7695-932-824</p>
+                        <div><i class="fa-solid fa-user"></i> Arun Kumar</div>
+                        <div><i class="fa-solid fa-cake-candles"></i> March 02, 2002</div>
+                        <div><i class="fa-solid fa-location-dot"></i> Chennai, Tamil Nadu, India</div>
+                        <div><i class="fa-solid fa-envelope"></i> krisharun6789@gmail.com</div>
+                        <div><i class="fa-solid fa-phone"></i> +91-7695-932-824</div>
                     </div>
+
                     <div class="interests">
-                        <span><i class="fas fa-music"></i> Music</span>
-                        <span><i class="fas fa-plane"></i> Travel</span>
-                        <span><i class="fas fa-film"></i> Movie</span>
-                        <span><i class="fas fa-futbol"></i> Sports</span>
+                        <span><i class="fa-solid fa-music"></i> Music</span>
+                        <span><i class="fa-solid fa-plane"></i> Travel</span>
+                        <span><i class="fa-solid fa-film"></i> Movie</span>
+                        <span><i class="fa-solid fa-futbol"></i> Sports</span>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
+    <!-- Skills -->
+    <section id="skills" class="skills">
+        <div class="container">
+            <div class="section-head" data-aos="fade-up">
+                <span class="kicker">WHAT I WORK WITH</span>
+                <h2 class="section-title">My <span class="gradient-text">Skills</span></h2>
+            </div>
 
-    <!-- skills-section -->
-    <section id="skills" class="skills-section">
-        <h2>My Skills</h2>
-        <div class="skills-grid">
-            <div class="skill-card">
-                <img src="html (2).png" class="skill-icon" alt="HTML" />
-                <h4>HTML</h4>
-                <div class="level-label">95%</div>
+            <div class="skills-grid">
+                <article class="skill-card" data-aos="fade-up" data-aos-delay="0" data-level="95">
+                    <div class="skill-top">
+                        <img src="html (2).png" alt="HTML" />
+                        <h3>HTML</h3>
+                    </div>
+                    <div class="bar"><span style="--lvl:95%"></span></div>
+                    <div class="lvl">95%</div>
+                </article>
+                <article class="skill-card" data-aos="fade-up" data-aos-delay="60" data-level="92">
+                    <div class="skill-top">
+                        <img src="css.png" alt="CSS" />
+                        <h3>CSS</h3>
+                    </div>
+                    <div class="bar"><span style="--lvl:92%"></span></div>
+                    <div class="lvl">92%</div>
+                </article>
+                <article class="skill-card" data-aos="fade-up" data-aos-delay="120" data-level="80">
+                    <div class="skill-top">
+                        <img src="javascript.png" alt="JavaScript" />
+                        <h3>JavaScript</h3>
+                    </div>
+                    <div class="bar"><span style="--lvl:80%"></span></div>
+                    <div class="lvl">80%</div>
+                </article>
+                <article class="skill-card" data-aos="fade-up" data-aos-delay="180" data-level="80">
+                    <div class="skill-top">
+                        <img src="./images.png" alt="MySQL" />
+                        <h3>MySQL</h3>
+                    </div>
+                    <div class="bar"><span style="--lvl:80%"></span></div>
+                    <div class="lvl">80%</div>
+                </article>
+                <article class="skill-card" data-aos="fade-up" data-aos-delay="0" data-level="90">
+                    <div class="skill-top">
+                        <img src="./download.jpeg" alt="Python" />
+                        <h3>Python</h3>
+                    </div>
+                    <div class="bar"><span style="--lvl:90%"></span></div>
+                    <div class="lvl">90%</div>
+                </article>
+                <article class="skill-card" data-aos="fade-up" data-aos-delay="60" data-level="60">
+                    <div class="skill-top">
+                        <img src="./pngwing.com.png" alt="Django" />
+                        <h3>Django</h3>
+                    </div>
+                    <div class="bar"><span style="--lvl:60%"></span></div>
+                    <div class="lvl">60%</div>
+                </article>
+                <article class="skill-card" data-aos="fade-up" data-aos-delay="120" data-level="70">
+                    <div class="skill-top">
+                        <img src="./react.png" alt="React" />
+                        <h3>React</h3>
+                    </div>
+                    <div class="bar"><span style="--lvl:70%"></span></div>
+                    <div class="lvl">70%</div>
+                </article>
+                <article class="skill-card" data-aos="fade-up" data-aos-delay="180" data-level="85">
+                    <div class="skill-top">
+                        <img src="./bootstrap.png" alt="Bootstrap" />
+                        <h3>Bootstrap</h3>
+                    </div>
+                    <div class="bar"><span style="--lvl:85%"></span></div>
+                    <div class="lvl">85%</div>
+                </article>
+                <article class="skill-card" data-aos="fade-up" data-aos-delay="0" data-level="75">
+                    <div class="skill-top">
+                        <img src="./figma.png" alt="Figma" />
+                        <h3>Figma</h3>
+                    </div>
+                    <div class="bar"><span style="--lvl:75%"></span></div>
+                    <div class="lvl">75%</div>
+                </article>
+                <article class="skill-card" data-aos="fade-up" data-aos-delay="60" data-level="90">
+                    <div class="skill-top">
+                        <img src="./vscode.png" alt="VS Code" />
+                        <h3>VS Code</h3>
+                    </div>
+                    <div class="bar"><span style="--lvl:90%"></span></div>
+                    <div class="lvl">90%</div>
+                </article>
             </div>
-            <div class="skill-card">
-                <img src="css.png" class="skill-icon" alt="CSS" />
-                <h4>CSS</h4>
-                <div class="level-label">92%</div>
-            </div>
-            <div class="skill-card">
-                <img src="javascript.png" class="skill-icon" alt="JavaScript" />
-                <h4>JavaScript</h4>
-                <div class="level-label">80%</div>
-            </div>
-            <div class="skill-card">
-                <img src="./images.png" class="skill-icon" alt="MySQL" />
-                <h4>MySQL</h4>
-                <div class="level-label">80%</div>
-            </div>
-            <div class="skill-card">
-                <img src="./download.jpeg" class="skill-icon" alt="Python" />
-                <h4>Python</h4>
-                <div class="level-label">90%</div>
-            </div>
-            <div class="skill-card">
-                <img src="./pngwing.com.png" class="skill-icon" alt="Django" />
-                <h4>Django</h4>
-                <div class="level-label">60%</div>
-            </div>
-            <!-- <div class="skill-card">
-                <img src="images/wordpress.png" class="skill-icon" alt="WordPress" />
-                <h4>WordPress</h4>
-                <div class="level-label">75%</div>
-            </div>
-            <div class="skill-card">
-                <img src="images/seo.png" class="skill-icon" alt="SEO" />
-                <h4>SEO</h4>
-                <div class="level-label">70%</div>
-            </div> -->
         </div>
+    </section>
 
-        <!-- Project card -->
-
-        <section id="projects" class="projects-section">
-            <h2 class="section-title">My Projects</h2>
-            <div class="projects-grid">
-
-                <div class="project-card">
-                    <img src="./Screenshot (5).png" alt="Project 2" />
-                    <div class="project-info">
-                        <h3>E-Commerce website</h3>
-                        <p>HTML, CSS, Js</p>
-                        <a href="https://github.com/Arunkrish07/amzon-clone.git" target="_blank">View Project</a>
-                    </div>
-                </div>
-                <div class="project-card">
-                    <img src="./Screenshot (6).png" alt="Project 1" />
-                    <div class="project-info">
-                        <h3>Ai Chatbot</h3>
-                        <p>HTML, CSS, JS, Python, Flask</p>
-                        <a href="https://github.com/Arunkrish07/ChatBot-main.git" target="_blank">View Project</a>
-                    </div>
-                </div>
-                <div class="project-card">
-                    <img src="./portfolio sc.jpg" alt="Project 1" />
-                    <div class="project-info">
-                        <h3>Portfolio Website</h3>
-                        <p>HTML, CSS, JS</p>
-                        <a href="https://github.com/Arunkrish07/client.git" target="_blank">View Project</a>
-                    </div>
-                </div>
-
-                <!-- Add more cards if needed -->
+    <!-- Projects -->
+    <section id="projects" class="projects">
+        <div class="container">
+            <div class="section-head" data-aos="fade-up">
+                <span class="kicker">SELECTED WORK</span>
+                <h2 class="section-title">My <span class="gradient-text">Projects</span></h2>
             </div>
-        </section>
 
+            <div class="projects-grid">
+                <article class="project-card" data-aos="fade-up">
+                    <div class="project-media">
+                        <img src="./trendaura.png" alt="Trend Aura project" loading="lazy" />
+                    </div>
+                    <div class="project-body">
+                        <h3>Trend Aura</h3>
+                        <p>A modern e-commerce concept with curated product pages and smooth interactions.</p>
+                        <div class="project-tags">
+                            <span>HTML</span><span>CSS</span><span>JavaScript</span>
+                        </div>
+                        <div class="project-actions">
+                            <a href="#" class="btn-mini"><i class="fa-solid fa-arrow-up-right-from-square"></i> Live</a>
+                            <a href="https://github.com/Arunkrish07" target="_blank" rel="noopener" class="btn-mini ghost"><i class="fa-brands fa-github"></i> Code</a>
+                        </div>
+                    </div>
+                </article>
 
+                <article class="project-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="project-media">
+                        <img src="./neolearn.png" alt="Neo Learn project" loading="lazy" />
+                    </div>
+                    <div class="project-body">
+                        <h3>Neo Learn</h3>
+                        <p>An e-learning platform UI with course catalog, lessons, and progress tracking.</p>
+                        <div class="project-tags">
+                            <span>Python</span><span>Django</span><span>HTML</span>
+                        </div>
+                        <div class="project-actions">
+                            <a href="#" class="btn-mini"><i class="fa-solid fa-arrow-up-right-from-square"></i> Live</a>
+                            <a href="https://github.com/Arunkrish07" target="_blank" rel="noopener" class="btn-mini ghost"><i class="fa-brands fa-github"></i> Code</a>
+                        </div>
+                    </div>
+                </article>
 
-        <!-- contact -->
-        <section id="contact" class="contact-section">
-            <div class="container">
-                <h2 class="section-title">Get In Touch</h2>
-                <form action="https://api.web3forms.com/submit" method="POST" class="contact-form">
-                    
-                    <div class="form-group">
-                        <input type="hidden" name="access_key" value="61dc0566-a7a5-4df3-a997-893558942a0d">
-                        <input type="text" name="first_name" placeholder="Your Name" required />
+                <article class="project-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="project-media">
+                        <img src="./portfolio.png" alt="Portfolio project" loading="lazy" />
                     </div>
-                    <div class="form-group">
-                        <input type="email" name="email" placeholder="Your Email" required />
+                    <div class="project-body">
+                        <h3>Portfolio v2</h3>
+                        <p>This very portfolio — rebuilt with a modern design system, animations, and theme toggle.</p>
+                        <div class="project-tags">
+                            <span>HTML</span><span>Tailwind</span><span>AOS</span>
+                        </div>
+                        <div class="project-actions">
+                            <a href="#" class="btn-mini"><i class="fa-solid fa-arrow-up-right-from-square"></i> Live</a>
+                            <a href="https://github.com/Arunkrish07/Arun-Portfolio" target="_blank" rel="noopener" class="btn-mini ghost"><i class="fa-brands fa-github"></i> Code</a>
+                        </div>
                     </div>
-                    <div class="form-group">
-                        <textarea rows="5" placeholder="Your Message" required></textarea>
-                    
-                    <button type="submit" class="btn primary">Send Message</button>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="section-head" data-aos="fade-up">
+                <span class="kicker">SAY HELLO</span>
+                <h2 class="section-title">Get in <span class="gradient-text">Touch</span></h2>
+            </div>
+
+            <div class="contact-grid">
+                <div class="contact-info" data-aos="fade-right">
+                    <h3>Let's build something great.</h3>
+                    <p>Open to freelance work, internships, and full-time roles. Drop a message — I usually reply within a day.</p>
+
+                    <ul class="contact-list">
+                        <li><i class="fa-solid fa-envelope"></i> <a href="mailto:krisharun6789@gmail.com">krisharun6789@gmail.com</a></li>
+                        <li><i class="fa-solid fa-phone"></i> +91-7695-932-824</li>
+                        <li><i class="fa-solid fa-location-dot"></i> Chennai, Tamil Nadu, India</li>
+                    </ul>
+
+                    <div class="contact-socials">
+                        <a href="https://github.com/Arunkrish07" aria-label="GitHub" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i></a>
+                        <a href="https://www.linkedin.com/in/arunkrishk" aria-label="LinkedIn" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="https://www.instagram.com/__aruney__" aria-label="Instagram" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i></a>
                     </div>
+                </div>
+
+                <form class="contact-form" data-aos="fade-left" novalidate id="contactForm">
+                    <div class="field">
+                        <input type="text" id="cf-name" required>
+                        <label for="cf-name">Your name</label>
+                    </div>
+                    <div class="field">
+                        <input type="email" id="cf-email" required>
+                        <label for="cf-email">Your email</label>
+                    </div>
+                    <div class="field">
+                        <textarea id="cf-message" rows="5" required></textarea>
+                        <label for="cf-message">Your message</label>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">
+                        <span>Send message</span>
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                    <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
                 </form>
             </div>
-        </section>
-
-
-        <!-- Footer -->
-
-        <footer class="footer">
-            <div class="footer-container">
-                <h3>ARUNKUMAR</h3>
-                <p>Grateful to have you here. Thanks for visiting!✨</p>
-                <div class="social-icons">
-                    <a href="https://github.com/Arunkrish07" target="_blank"><i class="fab fa-github"></i></a>
-                    <a href="https://www.linkedin.com/in/arunkrishk" target="_blank"><i class="fab fa-linkedin"></i></a>
-                    <a href="https://www.instagram.com/__aruney__" target="_blank"><i class="fab fa-instagram"></i></a>
-                </div>
-                <p class="copyright">© 2025 Arunkumar. All rights reserved.</p>
-            </div>
-        </footer>
-
+        </div>
     </section>
 
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-inner">
+            <div>
+                <a href="#home" class="logo">
+                    <span class="logo-mark">A</span>
+                    <span class="logo-text">Arunkumar</span>
+                </a>
+                <p class="footer-tag">Grateful to have you here. Thanks for visiting! ✨</p>
+            </div>
+            <div class="footer-socials">
+                <a href="https://github.com/Arunkrish07" aria-label="GitHub" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i></a>
+                <a href="https://www.linkedin.com/in/arunkrishk" aria-label="LinkedIn" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin-in"></i></a>
+                <a href="https://www.instagram.com/__aruney__" aria-label="Instagram" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i></a>
+            </div>
+            <div class="footer-copy">© <span id="year"></span> Arun Kumar — All rights reserved.</div>
+        </div>
+    </footer>
 
+    <a href="#home" class="back-to-top" id="backToTop" aria-label="Back to top">
+        <i class="fa-solid fa-arrow-up"></i>
+    </a>
 
-
-
-
-
-    <script src="https://unpkg.com/scrollreveal"></script>
-    <script>
-        ScrollReveal().reveal('.hero-left', { origin: 'left', distance: '50px', duration: 1000, delay: 300 });
-        ScrollReveal().reveal('.hero-right', { origin: 'right', distance: '50px', duration: 1000, delay: 500 });
-        ScrollReveal().reveal('.navbar', { origin: 'top', distance: '20px', duration: 800, delay: 200 });
-        ScrollReveal().reveal('.about-img', { origin: 'left', distance: '50px', duration: 1000, delay: 200 });
-        ScrollReveal().reveal('.about-content', { origin: 'right', distance: '50px', duration: 1000, delay: 300 });
-    </script>
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <script src="script.js"></script>
 </body>
 
 </html>
